@@ -506,7 +506,7 @@
       justify-content: center;
       max-width: 720px;
       width: 100%;
-      padding: 58px 14px 28px;
+      padding: 58px 14px 48px;
       opacity: 0;
       transform: scale(0.75) translateY(22px);
       pointer-events: none;
@@ -828,11 +828,31 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    .brand-watermark {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 224, 150, 0.48);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     @media (max-width: 420px) {
       .disco-ball { width: 50px; height: 50px; }
       .disco-string { height: 24px; }
       .act-btn { padding: 8px 11px; font-size: 11.5px; }
-      #celebrationView { padding-top: 52px; padding-bottom: 24px; }
+      #celebrationView { padding-top: 52px; padding-bottom: 44px; }
+      .brand-watermark { bottom: 10px; font-size: 10px; letter-spacing: 2.5px; }
     }
   </style>
 </head>
@@ -912,6 +932,8 @@
       <div class="tap-sky-note">✨ Tap anywhere in the sky for more fireworks • आकाशमा जहाँ छोए पनि पटका पड्किनेछ!</div>
     </section>
   </main>
+
+  <div class="brand-watermark" aria-label="Watermark">YP Creation</div>
 
   <!-- Personalize Modal -->
   <div id="personalizeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
