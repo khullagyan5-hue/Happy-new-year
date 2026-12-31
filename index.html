@@ -506,7 +506,7 @@
       justify-content: center;
       max-width: 720px;
       width: 100%;
-      padding: 58px 14px 86px;
+      padding: 58px 14px 28px;
       opacity: 0;
       transform: scale(0.75) translateY(22px);
       pointer-events: none;
@@ -832,7 +832,7 @@
       .disco-ball { width: 50px; height: 50px; }
       .disco-string { height: 24px; }
       .act-btn { padding: 8px 11px; font-size: 11.5px; }
-      #celebrationView { padding-top: 52px; padding-bottom: 96px; }
+      #celebrationView { padding-top: 52px; padding-bottom: 24px; }
     }
   </style>
 </head>
@@ -912,14 +912,6 @@
       <div class="tap-sky-note">✨ Tap anywhere in the sky for more fireworks • आकाशमा जहाँ छोए पनि पटका पड्किनेछ!</div>
     </section>
   </main>
-
-  <!-- Action Bar -->
-  <nav id="actionBar" class="action-bar" aria-label="Celebration controls">
-    <button id="salvoBtn" class="act-btn primary" type="button">🎆 Grand Show / पटका</button>
-    <button id="personalizeBtn" class="act-btn" type="button">✍️ Your Name / नाम</button>
-    <button id="shareBtn" class="act-btn" type="button">📤 Share / सेयर</button>
-    <button id="replayBtn" class="act-btn" type="button">🔁 Replay / फेरि</button>
-  </nav>
 
   <!-- Personalize Modal -->
   <div id="personalizeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1745,7 +1737,7 @@
           setTimeout(() => {
             celebrationView.classList.add('visible');
             discoWrap.classList.add('dropped');
-            actionBar.classList.add('visible');
+            if (actionBar) actionBar.classList.add('visible');
             playCelebrationChime();
             triggerGrandSalvo();
           }, 260);
@@ -1788,7 +1780,7 @@
         clearInterval(confettiRainTimer);
         celebrationView.classList.remove('visible');
         discoWrap.classList.remove('dropped');
-        actionBar.classList.remove('visible');
+        if (actionBar) actionBar.classList.remove('visible');
         giftBallBtn.classList.remove('charging');
         introView.classList.remove('hidden');
         rockets.length = 0;
@@ -1852,19 +1844,25 @@
         showToast(soundEnabled ? 'Sound On • आवाज अन भयो' : 'Muted • आवाज अफ भयो');
       });
 
-      salvoBtn.addEventListener('click', () => {
-        triggerGrandSalvo();
-        spawnConfettiBurst(W / 2, H * 0.35, 55);
-      });
+      if (salvoBtn) {
+        salvoBtn.addEventListener('click', () => {
+          triggerGrandSalvo();
+          spawnConfettiBurst(W / 2, H * 0.35, 55);
+        });
+      }
 
-      replayBtn.addEventListener('click', replayExperience);
+      if (replayBtn) {
+        replayBtn.addEventListener('click', replayExperience);
+      }
 
-      personalizeBtn.addEventListener('click', () => {
-        senderNameInput.value = senderName;
-        customMsgEnInput.value = msgEn === DEFAULT_EN ? '' : msgEn;
-        customMsgNeInput.value = msgNe === DEFAULT_NE ? '' : msgNe;
-        personalizeModal.classList.add('open');
-      });
+      if (personalizeBtn) {
+        personalizeBtn.addEventListener('click', () => {
+          senderNameInput.value = senderName;
+          customMsgEnInput.value = msgEn === DEFAULT_EN ? '' : msgEn;
+          customMsgNeInput.value = msgNe === DEFAULT_NE ? '' : msgNe;
+          personalizeModal.classList.add('open');
+        });
+      }
 
       closeModalBtn.addEventListener('click', () => {
         personalizeModal.classList.remove('open');
@@ -1894,19 +1892,21 @@
         copyTextSafe(url ? `${shareMsg}\n${url}` : shareMsg, 'Link Copied! • लिङ्क कपी भयो 🔗');
       });
 
-      shareBtn.addEventListener('click', () => {
-        const url = buildShareUrl();
-        const shareData = {
-          title: 'Happy New Year 2027 • ह्याप्पी न्यू इयर २०२७',
-          text: `🎁 Happy New Year 2027! Tap the gift ball for a fireworks surprise! • उपहार बल छुनुहोस् र पटका हेर्नुहोस्!${senderName ? ' — ' + senderName : ''}`,
-          url: url || undefined
-        };
-        if (navigator.share && url && window.location.protocol.startsWith('http')) {
-          navigator.share(shareData).catch(() => {});
-        } else {
-          copyTextSafe(url ? `${shareData.text}\n${url}` : shareData.text, 'Copied to Share! • सेयर सन्देश कपी भयो 📤');
-        }
-      });
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+          const url = buildShareUrl();
+          const shareData = {
+            title: 'Happy New Year 2027 • ह्याप्पी न्यू इयर २०२७',
+            text: `🎁 Happy New Year 2027! Tap the gift ball for a fireworks surprise! • उपहार बल छुनुहोस् र पटका हेर्नुहोस्!${senderName ? ' — ' + senderName : ''}`,
+            url: url || undefined
+          };
+          if (navigator.share && url && window.location.protocol.startsWith('http')) {
+            navigator.share(shareData).catch(() => {});
+          } else {
+            copyTextSafe(url ? `${shareData.text}\n${url}` : shareData.text, 'Copied to Share! • सेयर सन्देश कपी भयो 📤');
+          }
+        });
+      }
 
       window.addEventListener('resize', resizeCanvas);
       loadParams();
